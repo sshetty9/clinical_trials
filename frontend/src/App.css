@@ -1,0 +1,537 @@
+.page {
+  width: min(1120px, 100% - 2.5rem);
+  margin: 0 auto;
+  padding-bottom: 5rem;
+}
+
+/* Masthead */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wordmark {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.masthead-note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.masthead-user {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-left: auto;
+  font-size: 0.9375rem;
+}
+
+.masthead-email {
+  color: var(--muted);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--accent-strong);
+}
+
+/* Sign-in */
+.login {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 26rem;
+  padding: 3rem 0;
+}
+
+.login-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.login-intro {
+  color: var(--muted);
+  margin-top: -0.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input {
+  font: inherit;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #aab5c4;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.field input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.login .search-button {
+  justify-self: start;
+}
+
+/* Search: the NCT number is the centrepiece of the page */
+.search {
+  padding: 3rem 0 2.5rem;
+}
+
+.search-label {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+}
+
+.id-field {
+  display: flex;
+  align-items: baseline;
+  border-bottom: 3px solid var(--ink);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.id-field:focus-within {
+  border-bottom-color: var(--accent);
+}
+
+.id-prefix {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.id-input {
+  /* Public Sans tabular digits are wider than 1ch; 9.3ch measured to fit 8 digits plus the caret. */
+  width: 9.3ch;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
+  /* The font shorthand above resets this, so set it again for even-width digits. */
+  font-variant-numeric: tabular-nums;
+  letter-spacing: inherit;
+  color: var(--ink);
+}
+
+/* The underline on .id-field already shows focus. */
+.id-input:focus-visible {
+  outline: none;
+}
+
+.search-button {
+  font: 600 1.0625rem/1 var(--sans);
+  padding: 0.95rem 1.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.search-button:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.search-button:disabled {
+  background: #9aa7ba;
+  cursor: not-allowed;
+}
+
+.search-hint {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+/* Status and errors */
+.status-line {
+  color: var(--muted);
+  padding: 1rem 0;
+}
+
+.notice {
+  padding: 0.875rem 1rem;
+  border-radius: 6px;
+  max-width: 72ch;
+}
+
+.notice-info {
+  background: var(--db);
+  color: var(--ink);
+  border-left: 4px solid var(--accent);
+}
+
+.notice-error {
+  background: #fbe9e6;
+  color: #8a1f14;
+  border-left: 4px solid #b3261e;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Trial header */
+.trial {
+  border-top: 1px solid var(--rule);
+  padding-top: 2.25rem;
+}
+
+.trial-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+.trial-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.5rem;
+}
+
+.external-link {
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.trial-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  max-width: 34ch;
+}
+
+.trial-official-title {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+/* Your-database panel: the one boxed element, because it's the one thing not from ClinicalTrials.gov */
+.db-panel {
+  background: var(--db);
+  border: 1px solid var(--db-rule);
+  border-radius: 8px;
+  padding: 1.125rem 1.25rem;
+}
+
+.db-panel h3 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.db-panel-empty {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Fact lists */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.trial > .facts {
+  margin: 2rem 0;
+  padding: 1.5rem 0;
+  border-block: 1px solid var(--rule);
+}
+
+.facts-stacked {
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.fact dt {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.fact dd {
+  font-weight: 600;
+}
+
+/* Status badges: colour groups statuses by meaning */
+.status-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-open {
+  background: #e1f3e8;
+  color: #0f5f39;
+}
+
+.status-active {
+  background: #e3eafb;
+  color: #1e3f9e;
+}
+
+.status-done {
+  background: #e7ebf0;
+  color: #364253;
+}
+
+.status-stopped {
+  background: #fbe5e1;
+  color: #962419;
+}
+
+.status-unknown {
+  background: #eff0f2;
+  color: #5d6470;
+}
+
+/* Collapsible sections */
+.section {
+  border-bottom: 1px solid var(--rule);
+}
+
+.section summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 1.1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.section summary::-webkit-details-marker {
+  display: none;
+}
+
+.section summary::before {
+  content: '';
+  align-self: center;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 150ms ease;
+  margin-right: 0.25rem;
+}
+
+.section[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.section-meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.section-body {
+  padding: 0 0 1.75rem 1.4rem;
+}
+
+.section-body h4 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.section-body > h4:first-child {
+  margin-top: 0;
+}
+
+.prose {
+  max-width: 72ch;
+  white-space: pre-line;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.plain-list {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.875rem;
+  max-width: 80ch;
+}
+
+.list-label {
+  color: var(--muted);
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.plain-list .prose {
+  margin-top: 0.25rem;
+}
+
+.outcomes {
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+  max-width: 80ch;
+}
+
+.outcome-measure {
+  font-weight: 500;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.data-table th {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--paper);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.data-table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.table-note {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+/* Similar trials */
+.similar {
+  margin-top: 3.5rem;
+}
+
+.similar h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.similar-basis {
+  color: var(--muted);
+  max-width: 80ch;
+  margin-bottom: 1.25rem;
+}
+
+.similar-basis strong {
+  color: var(--ink);
+}
+
+.trial-cell {
+  min-width: 18rem;
+}
+
+.trial-cell a {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.trial-cell-title {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 860px) {
+  .trial-header {
+    grid-template-columns: 1fr;
+  }
+
+  .section-body {
+    padding-left: 0;
+  }
+}
